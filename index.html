@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Dashboard Visorías Fix Delete</title>
+</head>
+<body>
+<h1>Versión corregida para botones de borrar</h1>
+<script>
+// Ejemplo mínimo de función attachPointerDnD parcheada
+function attachPointerDnD(){
+  document.querySelectorAll('.card').forEach(card=>{
+    // Prevenir arrastre si es click en botón
+    card.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('pointerdown', ev=>ev.stopPropagation(), {passive:true});
+      btn.addEventListener('click', ev=>ev.stopPropagation(), {passive:true});
+    });
+    card.onpointerdown = (e)=>{
+      if(e.button!==0) return;
+      if(e.target.closest('button')) return; // no arrastrar al tocar botón
+      console.log("drag start", card.dataset.id);
+    };
+    card.onpointerup = (e)=>{
+      console.log("drag end", card.dataset.id);
+    };
+  });
+}
+</script>
+</body>
+</html>
